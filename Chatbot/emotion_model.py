@@ -5,7 +5,7 @@ from transformers import pipeline
 emotion_classifier = pipeline(
     "text-classification",
     model="SamLowe/roberta-base-go_emotions",
-    top_k=3
+    top_k=5
 )
 
 # Map GoEmotions labels to mental-health categories
@@ -36,3 +36,4 @@ def detect_emotion(text):
             return EMOTION_MAP[label], score
 
     return "neutral", 0.5
+
